@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ավտո Պլյուս — ավտոսպասարկման օրինակային կայք։">
+  <title>Ավտո Պլյուս | Ավտոսպասարկում</title>
+  <style>
+    :root{--ink:#17231f;--muted:#66736d;--green:#176b4b;--green2:#0d4d36;--lime:#c8ef72;--cream:#f5f7f2;--white:#fff;--line:#e3e9e2;--orange:#f2a65a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+    a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .top{background:#10291f;color:#dce9df;font-size:13px}.top .container{display:flex;justify-content:space-between;gap:15px;padding:9px 0;flex-wrap:wrap}
+    header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:-.5px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px}
+    .links{display:flex;gap:26px;color:#43524a;font-size:14px;font-weight:650}.links a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 19px;background:var(--green);color:white;font-weight:750;cursor:pointer;transition:.2s}.btn:hover{background:var(--green2);transform:translateY(-1px)}.btn.light{background:white;color:var(--green)}.btn.outline{background:transparent;color:var(--green);border:1px solid #b8cbbd}
+    .hero{background:radial-gradient(circle at 80% 20%,#2e805b 0,#1c563e 34%,#10291f 78%);color:white;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:555px;padding:65px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px}.eyebrow:before{content:"";width:24px;height:2px;background:var(--lime)}
+    h1{font-size:clamp(39px,5vw,64px);line-height:1.08;letter-spacing:-2px;margin:19px 0}.hero p{color:#d0e0d5;font-size:17px;max-width:530px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{font-size:12px!important;color:#b8cbbd!important;margin-top:18px}.hero-visual{position:relative;min-height:365px;border-radius:28px;background:linear-gradient(145deg,#dce8dc,#9eb9a4);overflow:hidden;box-shadow:0 28px 70px #061b1380}
+    .garage{position:absolute;inset:0;background:linear-gradient(180deg,#dce8dc 0%,#9bb19f 65%,#314c3d 65%)}.garage:before{content:"";position:absolute;left:9%;right:9%;top:13%;height:57%;border:9px solid #263e32;border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#b6cbb9,#718d79)}
+    .car{position:absolute;left:13%;right:9%;bottom:17%;height:115px;background:linear-gradient(160deg,#e9ece8,#9daaa1);border-radius:65px 80px 24px 24px;box-shadow:0 20px 20px #15261b66}.car:before{content:"";position:absolute;width:48%;height:57px;left:25%;top:-42px;background:#cbd5cd;border-radius:45px 55px 0 0;transform:skew(-13deg);border:5px solid #7a8980;border-bottom:0}.wheel{position:absolute;bottom:-19px;width:52px;height:52px;background:#18231e;border:9px solid #66746b;border-radius:50%}.wheel.left{left:15%}.wheel.right{right:15%}
+    .visual-tag{position:absolute;top:22px;right:22px;background:#fff;color:var(--green2);padding:10px 14px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:0 8px 20px #0002}
+    .stats{background:white;border-bottom:1px solid var(--line)}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}.stat{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-size:22px;color:var(--green)}.stat span{font-size:13px;color:var(--muted)}
+    section{padding:82px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.kicker{font-size:12px;color:var(--green);font-weight:850;letter-spacing:1.5px;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-1px;margin:8px 0 0}.section-head p{max-width:430px;color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 8px 25px #173b2310}.service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#eaf3e9;font-size:23px}.service h3{margin:17px 0 7px;font-size:19px}.service p{color:var(--muted);font-size:14px;margin:0 0 16px}.price{font-weight:850;color:var(--green);font-size:17px}.price small{font-weight:500;color:var(--muted);font-size:12px}
+    .why{background:#eaf0e8}.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.why-panel{background:#173e2d;color:white;padding:35px;border-radius:22px}.why-panel h3{font-size:26px;margin:0 0 20px}.check{display:flex;gap:12px;margin:15px 0;color:#e1eee5}.check b{color:var(--lime)}.why-copy p{color:var(--muted)}
+    .booking{background:#123326;color:white}.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}.booking h2{font-size:40px;line-height:1.1;margin:10px 0 18px}.booking-copy p{color:#c6d8cb}.contact-line{margin-top:25px;color:#dce9df}.form{background:white;color:var(--ink);border-radius:20px;padding:27px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#526158}.field input,.field select,.field textarea{border:1px solid #dce5dc;border-radius:10px;padding:13px;font:inherit;background:#fbfcfa;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.field textarea{min-height:80px;resize:vertical}.form .btn{width:100%}.form-note{grid-column:1/-1;font-size:11px;color:#7a867e;margin:0}
+    .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}.map-placeholder{min-height:260px;border-radius:18px;background:linear-gradient(135deg,#dce8dd,#edf1e9);display:grid;place-items:center;text-align:center;padding:25px;color:#3d5948;border:1px dashed #9ab09e}.map-pin{font-size:36px}.details{background:white;border:1px solid var(--line);border-radius:18px;padding:28px}.details p{color:var(--muted);margin:8px 0 18px}.details strong{display:block;margin-top:16px}
+    footer{background:#0b2118;color:#c5d5ca;padding:27px 0;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{color:white;font-weight:800}
+    @media(max-width:850px){.links{display:none}.hero-grid{grid-template-columns:1fr;padding:52px 0}.hero-visual{min-height:300px}.cards{grid-template-columns:repeat(2,1fr)}.why-grid,.booking-grid,.location-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.booking-grid{gap:30px}}
+    @media(max-width:560px){.container{width:min(100% - 30px,1160px)}.nav{height:66px}.brand{font-size:18px}.nav>.btn{padding:10px 12px;font-size:12px}.hero-grid{min-height:auto}.hero-visual{min-height:245px}.stats-grid{grid-template-columns:1fr;gap:12px;padding:16px 0}.stat{justify-content:flex-start;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.stat:last-child{border:0}.cards{grid-template-columns:1fr}section{padding:60px 0}.form{grid-template-columns:1fr;padding:20px}.field.full,.form-note{grid-column:auto}.booking h2{font-size:34px}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="container"><span>Երևան • Ավտոսպասարկման օրինակային կայք</span><span>Երկ–Շաբ • 09:00–19:00</span></div></div>
+  <header><div class="container nav">
+    <a class="brand" href="#home"><span class="brand-mark">Ա+</span> ԱՎՏՈ ՊԼՅՈՒՍ</a>
+    <nav class="links"><a href="#services">Ծառայություններ</a><a href="#about">Մեր մասին</a><a href="#booking">Գրանցում</a><a href="#contact">Կապ</a></nav>
+    <a class="btn" href="#booking">Գրանցվել հիմա</a>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="container hero-grid">
+      <div><span class="eyebrow">Հոգատար սպասարկում ձեր մեքենայի համար</span><h1>Ձեր մեքենան՝<br>վստահելի ձեռքերում։</h1>
+        <p>Ավտոսպասարկման հարմարավետ կենտրոն՝ պարբերական սպասարկման, ախտորոշման և վերանորոգման համար։</p>
+        <div class="hero-actions"><a class="btn light" href="#booking">Ամրագրել այցը ↗</a><a class="btn outline" style="color:white;border-color:#ffffff70" href="#services">Տեսնել ծառայությունները</a></div>
+        <p class="hero-note">* Սա ցուցադրական կայք է։ Բոլոր տվյալները և գները օրինակային են։</p>
+      </div>
+      <div class="hero-visual" aria-label="Ավտոսերվիսի նկարազարդում"><div class="garage"></div><div class="visual-tag">ԱՎՏՈՍՊԱՍԱՐԿՈՒՄ • 01</div><div class="car"><i class="wheel left"></i><i class="wheel right"></i></div></div>
+    </div></section>
+    <div class="stats"><div class="container stats-grid">
+      <div class="stat"><strong>01</strong><span>Հարմար գրանցում</span></div><div class="stat"><strong>02</strong><span>Թափանցիկ գներ</span></div><div class="stat"><strong>03</strong><span>Ուշադիր սպասարկում</span></div>
+    </div></div>
+    <section id="services"><div class="container">
+      <div class="section-head"><div><span class="kicker">Ինչ ենք առաջարկում</span><h2>Մեր ծառայությունները</h2></div><p>Ընտրեք անհրաժեշտ ծառայությունը և ուղարկեք հայտ։ Մասնագետը կկապվի ձեզ հետ՝ մանրամասները ճշտելու համար։</p></div>
+      <div class="cards">
+        <article class="service"><div class="service-icon">🔧</div><h3>Շարժիչի ախտորոշում</h3><p>Համակարգչային ստուգում և հնարավոր խնդիրների նախնական բացահայտում։</p><div class="price">8,000 ֏ <small>սկսած</small></div></article>
+        <article class="service"><div class="service-icon">🛢️</div><h3>Յուղի և ֆիլտրերի փոխում</h3><p>Շարժիչի յուղի և համապատասխան ֆիլտրերի պլանային փոխարինում։</p><div class="price">5,000 ֏ <small>աշխատանք</small></div></article>
+        <article class="service"><div class="service-icon">🛞</div><h3>Անվադողերի սպասարկում</h3><p>Անվադողերի վիճակի ստուգում, մոնտաժ և բալանսավորում։</p><div class="price">10,000 ֏ <small>սկսած</small></div></article>
+        <article class="service"><div class="service-icon">🧰</div><h3>Կախոցի ստուգում</h3><p>Կախոցի հանգույցների ստուգում և անսարքությունների հայտնաբերում։</p><div class="price">7,000 ֏ <small>սկսած</small></div></article>
+        <article class="service"><div class="service-icon">🔋</div><h3>Մարտկոցի ստուգում</h3><p>Մարտկոցի լիցքի և լիցքավորման համակարգի ստուգում։</p><div class="price">3,000 ֏ <small>սկսած</small></div></article>
+        <article class="service"><div class="service-icon">🚘</div><h3>Ընդհանուր զննում</h3><p>Մեքենայի հիմնական համակարգերի ընդհանուր նախնական զննում։</p><div class="price">12,000 ֏ <small>սկսած</small></div></article>
+      </div>
+    </div></section>
+    <section class="why" id="about"><div class="container why-grid">
+      <div class="why-copy"><span class="kicker">Ինչու ընտրել մեզ</span><h2 style="font-size:40px;line-height:1.15;letter-spacing:-1px">Սպասարկում՝ առանց ավելորդ բարդությունների։</h2><p>Մենք կարևորում ենք պարզ հաղորդակցությունը․ նախապես քննարկում ենք խնդիրը, ներկայացնում հնարավոր տարբերակները և համաձայնեցնում աշխատանքները։</p><a class="btn" href="#booking">Ուղարկել հայտ</a></div>
+      <div class="why-panel"><h3>Մեր մոտեցումը</h3><div class="check"><b>✓</b><span>Նախնական խորհրդատվություն և խնդրի հստակեցում</span></div><div class="check"><b>✓</b><span>Աշխատանքների և արժեքի համաձայնեցում</span></div><div class="check"><b>✓</b><span>Հարմար ժամի նախնական ամրագրում</span></div><div class="check"><b>✓</b><span>Հաճախորդի հետ կապ աշխատանքի ընթացքում</span></div></div>
+    </div></section>
+    <section class="booking" id="booking"><div class="container booking-grid">
+      <div class="booking-copy"><span class="eyebrow">Ամրագրեք ձեր այցը</span><h2>Պատրա՞ստ եք հոգ տանել ձեր մեքենայի մասին։</h2><p>Լրացրեք հայտը։ Այն կբացվի WhatsApp-ում՝ որպես պատրաստ հաղորդագրություն, և դուք կարող եք ուղարկել այն սերվիսին։</p><div class="contact-line">☎ +374 XX XXX XXX <br>✉ hello@example.am</div></div>
+      <form class="form" id="bookingForm">
+        <div class="field"><label for="name">Անուն</label><input id="name" name="name" placeholder="Ձեր անունը" required></div>
+        <div class="field"><label for="phone">Հեռախոսահամար</label><input id="phone" name="phone" type="tel" placeholder="+374 ..." required></div>
+        <div class="field"><label for="carModel">Մեքենայի մակնիշը</label><input id="carModel" name="carModel" placeholder="Օր․ Toyota Camry"></div>
+        <div class="field"><label for="service">Ծառայություն</label><select id="service" name="service"><option>Ընտրեք ծառայությունը</option><option>Շարժիչի ախտորոշում</option><option>Յուղի և ֆիլտրերի փոխում</option><option>Անվադողերի սպասարկում</option><option>Կախոցի ստուգում</option><option>Մարտկոցի ստուգում</option><option>Ընդհանուր զննում</option></select></div>
+        <div class="field full"><label for="message">Լրացուցիչ նշում</label><textarea id="message" name="message" placeholder="Նկարագրեք խնդիրը կամ նախընտրելի ժամը"></textarea></div>
+        <div class="field full"><button class="btn" type="submit">Ուղարկել WhatsApp-ով ↗</button></div>
+        <p class="form-note">Ցուցադրական ձև է․ մինչև հրապարակելը փոխարինեք WhatsApp համարը ձեր իրական համարով։</p>
+      </form>
+    </div></section>
+    <section id="contact"><div class="container"><div class="section-head"><div><span class="kicker">Մեզ գտնելը հեշտ է</span><h2>Կապ և տեղադրություն</h2></div><p>Փոխարինեք օրինակային հասցեն և քարտեզի հղումը ձեր իրական տվյալներով։</p></div>
+      <div class="location-grid"><div class="map-placeholder"><div><div class="map-pin">📍</div><strong>Քարտեզի տեղը</strong><p>Այստեղ ավելացրեք ձեր սերվիսի իրական Google Maps քարտեզը։</p></div></div>
+        <div class="details"><span class="kicker">Ավտո Պլյուս</span><strong>Հասցե</strong><p>Երևան, օրինակային հասցե (փոխարինել)</p><strong>Աշխատանքային ժամեր</strong><p>Երկուշաբթի – Շաբաթ՝ 09:00–19:00<br>Կիրակի՝ հանգստյան օր</p><strong>Հեռախոս</strong><p>+374 XX XXX XXX</p><a class="btn" href="#booking">Գրանցվել այցի</a></div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="container footer-row"><span class="footer-brand">ԱՎՏՈ ՊԼՅՈՒՍ</span><span>© 2026 • Ցուցադրական կայքի օրինակ</span><span>Գները և տվյալները օրինակային են։</span></div></footer>
+  <script>
+    // Հրապարակելուց առաջ գրեք WhatsApp-ի համարը միջազգային ձևաչափով՝ առանց + և բացատների։
+    const WHATSAPP_NUMBER = "374XXXXXXXX";
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      if (WHATSAPP_NUMBER.includes("X")) {
+        alert("Սա ցուցադրական օրինակ է։ Կայքի սեփականատերը պետք է այստեղ լրացնի իր WhatsApp համարը։");
+        return;
+      }
+      const data = new FormData(this);
+      const msg = [
+        "Բարև, ցանկանում եմ գրանցվել ավտոսերվիսում։",
+        "Անուն՝ " + data.get("name"),
+        "Հեռախոս՝ " + data.get("phone"),
+        "Մեքենա՝ " + (data.get("carModel") || "Նշված չէ"),
+        "Ծառայություն՝ " + data.get("service"),
+        "Նշում՝ " + (data.get("message") || "Չկա")
+      ].join("\n");
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+    });
+  </script>
+</body>
+</html>
